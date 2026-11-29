@@ -156,8 +156,60 @@ export function UserHistoryPage() {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+          <>
+            {/* Mobile Card List (<640px) — no horizontal scroll needed */}
+            <div className="sm:hidden divide-y divide-slate-100">
+              {filteredRecords.map((item, i) => {
+                const late = item.lateMinutes || 0;
+                const early = item.earlyMinutes || 0;
+                const isAbsent = !item.timeIn && !item.timeOut;
+                return (
+                  <div key={`m-${item.workingDay}-${i}`} className="p-4 space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <div>
+                        <div className="text-sm font-bold text-slate-900">{formatDateVi(item.workingDay)}</div>
+                        <div className="text-xs text-slate-500">{item.shiftName || item.shiftId || 'HC'}</div>
+                      </div>
+                      {isAbsent ? (
+                        <span className="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+                          Vắng
+                        </span>
+                      ) : late > 0 || early > 0 ? (
+                        <span className="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                          {late > 0 ? `Muộn ${late}p` : ''}
+                          {late > 0 && early > 0 ? ' · ' : ''}
+                          {early > 0 ? `Sớm ${early}p` : ''}
+                        </span>
+                      ) : (
+                        <span className="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                          Đúng giờ
+                        </span>
+                      )}
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 text-xs bg-slate-50 rounded-xl p-2.5">
+                      <div>
+                        <span className="text-slate-400">Vào: </span>
+                        <span className="font-mono font-bold text-emerald-700">{formatTimeOnly(item.timeIn)}</span>
+                      </div>
+                      <div>
+                        <span className="text-slate-400">Ra: </span>
+                        <span className="font-mono font-bold text-blue-700">{formatTimeOnly(item.timeOut)}</span>
+                      </div>
+                    </div>
+                    {item.notes && (
+                      <div className="text-xs text-slate-500 flex items-center gap-1 truncate">
+                        <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                        <span className="truncate">{item.notes}</span>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Table (>=640px) */}
+            <div className="hidden sm:block overflow-x-auto">
+              <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-slate-50/80 border-b border-slate-100 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                   <th className="py-3 px-4">Ngày</th>
@@ -220,6 +272,7 @@ export function UserHistoryPage() {
               </tbody>
             </table>
           </div>
+          </>
         )}
       </div>
     </div>

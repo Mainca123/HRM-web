@@ -7,7 +7,7 @@ export default defineConfig(({ mode }) => {
   const apiProxyTarget = (
     env.VITE_API_PROXY_TARGET ||
     env.VITE_API_BASE_URL ||
-    'https://hrm-tmyj.onrender.com'
+    'https://hrm-cmpv.onrender.com'
   )
     .trim()
     .replace(/\/+$/, '')

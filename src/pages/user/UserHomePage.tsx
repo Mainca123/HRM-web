@@ -290,56 +290,56 @@ export function UserHomePage() {
           <button
             type="button"
             onClick={() => navigate('/portal/requests?tab=leave&new=1')}
-            className="flex items-center gap-3 p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-blue-300 hover:bg-blue-50/40 transition-all text-left shadow-2xs"
+            className="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-blue-300 hover:bg-blue-50/40 transition-all text-left shadow-2xs"
           >
             <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
               <FilePlus2 className="w-5 h-5" />
             </div>
-            <div>
-              <div className="text-sm font-bold text-slate-900">Xin nghỉ phép</div>
-              <div className="text-xs text-slate-500">Tạo đơn nghỉ mới</div>
+            <div className="min-w-0">
+              <div className="text-sm font-bold text-slate-900 truncate">Xin nghỉ</div>
+              <div className="text-xs text-slate-500 truncate">Đơn nghỉ phép</div>
             </div>
           </button>
 
           <button
             type="button"
             onClick={() => navigate('/portal/requests?tab=overtime&new=1')}
-            className="flex items-center gap-3 p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-violet-300 hover:bg-violet-50/40 transition-all text-left shadow-2xs"
+            className="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-violet-300 hover:bg-violet-50/40 transition-all text-left shadow-2xs"
           >
             <div className="w-10 h-10 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center shrink-0">
               <Timer className="w-5 h-5" />
             </div>
-            <div>
-              <div className="text-sm font-bold text-slate-900">Đăng ký OT</div>
-              <div className="text-xs text-slate-500">Làm thêm giờ</div>
+            <div className="min-w-0">
+              <div className="text-sm font-bold text-slate-900 truncate">Đăng ký OT</div>
+              <div className="text-xs text-slate-500 truncate">Làm thêm giờ</div>
             </div>
           </button>
 
           <button
             type="button"
             onClick={() => navigate('/portal/requests?tab=explain&new=1')}
-            className="flex items-center gap-3 p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-amber-300 hover:bg-amber-50/40 transition-all text-left shadow-2xs"
+            className="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-amber-300 hover:bg-amber-50/40 transition-all text-left shadow-2xs"
           >
             <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
               <FileClock className="w-5 h-5" />
             </div>
-            <div>
-              <div className="text-sm font-bold text-slate-900">Giải trình</div>
-              <div className="text-xs text-slate-500">Đi muộn / Về sớm</div>
+            <div className="min-w-0">
+              <div className="text-sm font-bold text-slate-900 truncate">Giải trình</div>
+              <div className="text-xs text-slate-500 truncate">Muộn / Sớm</div>
             </div>
           </button>
 
           <button
             type="button"
             onClick={() => navigate('/portal/timesheet')}
-            className="flex items-center gap-3 p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-emerald-300 hover:bg-emerald-50/40 transition-all text-left shadow-2xs"
+            className="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-emerald-300 hover:bg-emerald-50/40 transition-all text-left shadow-2xs"
           >
             <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
               <CalendarRange className="w-5 h-5" />
             </div>
-            <div>
-              <div className="text-sm font-bold text-slate-900">Bảng công</div>
-              <div className="text-xs text-slate-500">Tổng hợp tháng</div>
+            <div className="min-w-0">
+              <div className="text-sm font-bold text-slate-900 truncate">Bảng công</div>
+              <div className="text-xs text-slate-500 truncate">Tổng hợp tháng</div>
             </div>
           </button>
         </div>

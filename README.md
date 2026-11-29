@@ -23,8 +23,8 @@ Cổng quản trị hệ thống Nhân sự & Chấm công (HRM Admin Portal) x�
    ```
 2. **Biến môi trường `.env` (khi chạy local / build)** — sao chép `.env.example` thành `.env` và sửa:
    ```env
-   VITE_API_BASE_URL=https://hrm-tmyj.onrender.com
-   VITE_API_PROXY_TARGET=https://hrm-tmyj.onrender.com
+   VITE_API_BASE_URL=https://hrm-cmpv.onrender.com
+   VITE_API_PROXY_TARGET=https://hrm-cmpv.onrender.com
    ```
    *(Nếu để `VITE_API_BASE_URL` trống, ứng dụng gọi qua `/api` và đi qua proxy của Vite khi dev hoặc Nginx khi chạy Docker.)*
 3. **Docker runtime** — truyền biến môi trường `API_BASE_URL` khi chạy container (không cần build lại image):
@@ -41,5 +41,5 @@ npm run dev
 ## Chạy bằng Docker
 ```bash
 docker build -t hrm-web .
-docker run -p 8080:80 -e API_BASE_URL=https://hrm-tmyj.onrender.com hrm-web
+docker run -p 8080:80 -e API_BASE_URL=https://hrm-cmpv.onrender.com hrm-web
 ```

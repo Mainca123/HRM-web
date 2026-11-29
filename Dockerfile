@@ -13,7 +13,7 @@ RUN npm run build
 
 # Stage 2: Serve SPA with Nginx + /api reverse proxy
 FROM nginx:1.27-alpine
-ENV API_BASE_URL=https://hrm-tmyj.onrender.com
+ENV API_BASE_URL=https://hrm-cmpv.onrender.com
 
 # Nginx tự động thay thế biến ${API_BASE_URL} khi khởi động container
 COPY nginx.conf /etc/nginx/templates/default.conf.template
