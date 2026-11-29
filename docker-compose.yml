@@ -1,0 +1,17 @@
+services:
+  hrm-web-admin:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ""
+    container_name: hrm_web_admin
+    restart: unless-stopped
+    environment:
+      - API_BASE_URL=${API_BASE_URL:-http://hrm_attendance_api:8080}
+    networks:
+      - web
+
+networks:
+  web:
+    external: true
