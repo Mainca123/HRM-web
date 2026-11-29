@@ -229,3 +229,74 @@ export interface OvertimeSummaryReportDto {
   holidayOvertimeHours: number;
   totalOvertimeHours: number;
 }
+
+
+export interface EmployeeDetailDto {
+  id: number;
+  code?: string | null;
+  fullName: string;
+  alias?: string | null;
+  birthDate?: string | null;
+  sex?: boolean | null;
+  email?: string | null;
+  photo?: string | null;
+  notes?: string | null;
+  departmentId?: string | null;
+  departmentName?: string | null;
+  positionId?: string | null;
+  positionName?: string | null;
+  currentDepartmentFromDate?: string | null;
+  userName?: string | null;
+}
+
+export interface EmployeeDashboardDto {
+  employeeId: number;
+  employeeFullName: string;
+  departmentName?: string | null;
+  positionName?: string | null;
+  currentMonth: number;
+  currentYear: number;
+  workDaysThisMonth: number;
+  overtimeHoursThisMonth: number;
+  annualLeaveBalance: number;
+  lateMinutesThisMonth: number;
+  todayTimeIn?: string | null;
+  todayTimeOut?: string | null;
+  todayShiftName?: string | null;
+  recentLeaveRequests: LeaveRequestDto[];
+}
+
+export interface AbsenceTypeDto {
+  id: string;
+  name?: string | null;
+  company?: boolean | null;
+  si?: boolean | null;
+}
+
+export interface LeaveBalanceDto {
+  employeeId: number;
+  employeeCode?: string | null;
+  employeeFullName: string;
+  year: number;
+  totalAllocated: number;
+  usedDays: number;
+  pendingDays: number;
+  remainingDays: number;
+}
+
+export interface OvertimeTypeDto {
+  type: number;
+  name: string;
+  description?: string | null;
+}
+
+export interface OvertimeTypesResponseDto {
+  types: OvertimeTypeDto[];
+  limits?: Array<{
+    shiftId?: string | null;
+    replacementShiftId?: string | null;
+    fromDate?: string | null;
+    toDate?: string | null;
+    value?: number | null;
+  }>;
+}

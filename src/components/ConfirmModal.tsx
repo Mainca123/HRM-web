@@ -6,8 +6,10 @@ interface ConfirmModalProps {
   title: string;
   message: string;
   confirmText?: string;
+  confirmLabel?: string;
   cancelText?: string;
-  tone?: 'primary' | 'danger';
+  cancelLabel?: string;
+  tone?: 'primary' | 'warning' | 'danger';
   loading?: boolean;
   children?: React.ReactNode;
   onConfirm: () => void;
@@ -18,8 +20,10 @@ export function ConfirmModal({
   open,
   title,
   message,
-  confirmText = 'Xác nhận',
-  cancelText = 'Hủy',
+  confirmText,
+  confirmLabel,
+  cancelText,
+  cancelLabel,
   tone = 'primary',
   loading = false,
   children,
@@ -27,6 +31,8 @@ export function ConfirmModal({
   onClose,
 }: ConfirmModalProps) {
   if (!open) return null;
+  const resolvedConfirm = confirmText ?? confirmLabel ?? 'Xác nhận';
+  const resolvedCancel = cancelText ?? cancelLabel ?? 'Hủy';
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-[2px]">
@@ -35,10 +41,18 @@ export function ConfirmModal({
           <div className="flex items-center gap-3">
             <div
               className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${
-                tone === 'danger' ? 'bg-red-50 text-red-600' : 'bg-blue-50 text-blue-700'
+                tone === 'danger'
+                  ? 'bg-red-50 text-red-600'
+                  : tone === 'warning'
+                  ? 'bg-amber-50 text-amber-600'
+                  : 'bg-blue-50 text-blue-700'
               }`}
             >
-              {tone === 'danger' ? <AlertTriangle className="h-5 w-5" /> : <CheckCircle2 className="h-5 w-5" />}
+              {tone === 'danger' || tone === 'warning' ? (
+                <AlertTriangle className="h-5 w-5" />
+              ) : (
+                <CheckCircle2 className="h-5 w-5" />
+              )}
             </div>
             <h3 className="text-lg font-bold text-slate-900">{title}</h3>
           </div>
@@ -60,17 +74,21 @@ export function ConfirmModal({
             onClick={onClose}
             className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
           >
-            {cancelText}
+            {resolvedCancel}
           </button>
           <button
             type="button"
             disabled={loading}
             onClick={onConfirm}
             className={`rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition disabled:opacity-50 ${
-              tone === 'danger' ? 'bg-red-600 hover:bg-red-700' : 'bg-blue-700 hover:bg-blue-800'
+              tone === 'danger'
+                ? 'bg-red-600 hover:bg-red-700'
+                : tone === 'warning'
+                ? 'bg-amber-500 hover:bg-amber-600'
+                : 'bg-blue-700 hover:bg-blue-800'
             }`}
           >
-            {loading ? 'Đang xử lý...' : confirmText}
+            {loading ? 'Đang xử lý...' : resolvedConfirm}
           </button>
         </div>
       </div>

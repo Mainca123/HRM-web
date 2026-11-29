@@ -23,14 +23,14 @@ import { apiClient, extractErrorMessage } from '../api/client';
 import { ConfirmModal } from './ConfirmModal';
 
 const navItems = [
-  { to: '/', label: 'Tổng quan', icon: LayoutDashboard, end: true },
-  { to: '/org-chart', label: 'Sơ đồ nhân sự', icon: Network },
-  { to: '/employees', label: 'Nhân viên', icon: Users },
-  { to: '/users', label: 'Tài khoản & Quyền', icon: ShieldCheck },
-  { to: '/attendance', label: 'Chấm công & GPS', icon: Clock },
-  { to: '/approvals', label: 'Phê duyệt đơn từ', icon: CheckSquare },
-  { to: '/reports', label: 'Báo cáo & Xuất file', icon: BarChart3 },
-  { to: '/catalogs', label: 'Phòng ban & Chức vụ', icon: Building2 },
+  { to: '/admin', label: 'Tổng quan', icon: LayoutDashboard, end: true },
+  { to: '/admin/org-chart', label: 'Sơ đồ nhân sự', icon: Network },
+  { to: '/admin/employees', label: 'Nhân viên', icon: Users },
+  { to: '/admin/users', label: 'Tài khoản & Quyền', icon: ShieldCheck },
+  { to: '/admin/attendance', label: 'Chấm công & GPS', icon: Clock },
+  { to: '/admin/approvals', label: 'Phê duyệt đơn từ', icon: CheckSquare },
+  { to: '/admin/reports', label: 'Báo cáo & Xuất file', icon: BarChart3 },
+  { to: '/admin/catalogs', label: 'Phòng ban & Chức vụ', icon: Building2 },
 ];
 
 export function AdminLayout() {
@@ -159,6 +159,20 @@ export function AdminLayout() {
               </NavLink>
             );
           })}
+
+          <div className="pt-4">
+            <button
+              type="button"
+              onClick={() => {
+                setSidebarOpen(false);
+                navigate('/portal');
+              }}
+              className="flex w-full items-center gap-2.5 rounded-xl border border-blue-200 bg-blue-50/70 px-3.5 py-2.5 text-xs font-bold text-blue-700 transition hover:bg-blue-100"
+            >
+              <Clock className="h-4 w-4 shrink-0" />
+              <span>Cổng Nhân viên (Chấm công)</span>
+            </button>
+          </div>
         </nav>
 
         {/* Pinned Account Box at Bottom */}

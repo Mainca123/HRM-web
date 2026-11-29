@@ -1,23 +1,22 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { apiClient, extractErrorMessage } from '../api/client';
 import { ApiResponse, LoginResponse, UserProfile } from '../types/api';
+import { isAdminOrHrRole, isManagementRole, parseRole, RoleType } from '../utils/roles';
 
 interface AuthContextValue {
   user: UserProfile | null;
   token: string | null;
+  roleType: RoleType;
   isLoading: boolean;
   isAdmin: boolean;
-  login: (username: string, password: string) => Promise<{ ok: boolean; error?: string }>;
+  isManager: boolean;
+  login: (username: string, password: string) => Promise<{ ok: boolean; error?: string; redirectTo?: string }>;
   logout: () => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-export function isAdminOrHrRole(role?: string | null): boolean {
-  if (!role) return false;
-  const r = role.trim().toUpperCase();
-  return r === '1' || r === '4' || r === 'ADMIN' || r === 'ADMINISTRATION' || r === 'HR';
-}
+export { isAdminOrHrRole };
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [token, setToken] = useState<string | null>(() => localStorage.getItem('hrm_admin_token'));
@@ -33,6 +32,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (token && !user) {
+      setIsLoading(true);
       apiClient
         .get<ApiResponse<UserProfile>>('/api/auth/me')
         .then((res) => {
@@ -54,24 +54,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const login = async (username: string, password: string) => {
     try {
       const res = await apiClient.post<ApiResponse<LoginResponse>>('/api/auth/login', {
-        username,
+        username: username.trim(),
         password,
       });
       if (!res.data.success || !res.data.data) {
         return { ok: false, error: res.data.message || 'Đăng nhập thất bại.' };
       }
       const { token: jwt, user: profile } = res.data.data;
-      if (!isAdminOrHrRole(profile.role)) {
-        return {
-          ok: false,
-          error: 'Cổng này chỉ dành cho Quản trị viên (Admin) hoặc Nhân sự (HR). Tài khoản nhân viên vui lòng sử dụng App di động.',
-        };
-      }
       localStorage.setItem('hrm_admin_token', jwt);
       localStorage.setItem('hrm_admin_user', JSON.stringify(profile));
       setToken(jwt);
       setUser(profile);
-      return { ok: true };
+      const redirectTo = isAdminOrHrRole(profile.role) ? '/admin' : '/portal';
+      return { ok: true, redirectTo };
     } catch (err) {
       return { ok: false, error: extractErrorMessage(err, 'Sai tên đăng nhập hoặc mật khẩu.') };
     }
@@ -85,13 +80,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(null);
   };
 
+  const roleType = parseRole(user?.role);
+
   return (
     <AuthContext.Provider
       value={{
         user,
         token,
+        roleType,
         isLoading,
         isAdmin: isAdminOrHrRole(user?.role),
+        isManager: isManagementRole(roleType),
         login,
         logout,
       }}

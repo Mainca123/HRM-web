@@ -82,3 +82,29 @@ export function exportToCsv(filename: string, headers: string[], rows: (string |
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
 }
+
+
+export async function captureWebLocationNote(): Promise<string> {
+  if (typeof navigator === 'undefined' || !navigator.geolocation) {
+    return 'Web Check-in (Trình duyệt không hỗ trợ GPS)';
+  }
+  return new Promise((resolve) => {
+    const timeoutId = window.setTimeout(() => {
+      resolve('Web Check-in (GPS: Chưa xác định được tọa độ)');
+    }, 4000);
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        window.clearTimeout(timeoutId);
+        const lat = pos.coords.latitude.toFixed(6);
+        const lng = pos.coords.longitude.toFixed(6);
+        resolve(`GPS: ${lat}, ${lng} (Web)`);
+      },
+      () => {
+        window.clearTimeout(timeoutId);
+        resolve('Web Check-in (GPS: Không cấp quyền vị trí)');
+      },
+      { enableHighAccuracy: false, timeout: 3500, maximumAge: 60000 }
+    );
+  });
+}

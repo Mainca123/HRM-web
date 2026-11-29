@@ -1,16 +1,20 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { Lock, User, ShieldCheck, AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export function LoginPage() {
-  const { login } = useAuth();
+  const { token, isAdmin, login } = useAuth();
   const navigate = useNavigate();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  if (token) {
+    return <Navigate to={isAdmin ? '/admin' : '/portal'} replace />;
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,7 +27,7 @@ export function LoginPage() {
     const res = await login(username.trim(), password);
     setLoading(false);
     if (res.ok) {
-      navigate('/', { replace: true });
+      navigate(res.redirectTo || '/', { replace: true });
     } else {
       setError(res.error || 'Đăng nhập thất bại.');
     }
@@ -36,9 +40,12 @@ export function LoginPage() {
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-700 text-white shadow-lg shadow-blue-700/30">
             <ShieldCheck className="h-7 w-7" />
           </div>
-          <h1 className="text-2xl font-extrabold text-slate-900">HRM Admin Portal</h1>
+          <h1 className="text-2xl font-extrabold text-slate-900">HRM Portal</h1>
           <p className="mt-1.5 text-sm text-slate-500">
-            Cổng quản trị dành riêng cho Quản trị viên &amp; Nhân sự
+            Hệ thống Quản lý Nhân sự &amp; Chấm công Trực tuyến
+          </p>
+          <p className="mt-1 text-xs text-slate-400">
+            Tự động chuyển đến Cổng Quản trị hoặc Cổng Nhân viên theo vai trò tài khoản
           </p>
         </div>
 
@@ -60,7 +67,7 @@ export function LoginPage() {
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                placeholder="admin"
+                placeholder="Nhập tên đăng nhập..."
                 autoComplete="username"
                 className="w-full rounded-xl border border-slate-300 bg-slate-50 py-3 pr-4 pl-10 text-sm text-slate-900 outline-none transition focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10"
               />
@@ -97,12 +104,12 @@ export function LoginPage() {
             disabled={loading}
             className="mt-2 w-full rounded-xl bg-blue-700 py-3 text-sm font-bold text-white shadow-md shadow-blue-700/20 transition hover:bg-blue-800 disabled:opacity-60"
           >
-            {loading ? 'Đang xác thực...' : 'ĐĂNG NHẬP QUẢN TRỊ'}
+            {loading ? 'Đang xác thực...' : 'ĐĂNG NHẬP HỆ THỐNG'}
           </button>
         </form>
 
         <p className="mt-6 text-center text-xs text-slate-400">
-          HRM Attendance Management System · Admin Console v1.0
+          HRM Attendance Management System · Unified Portal v2.0
         </p>
       </div>
     </div>
